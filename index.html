@@ -12,13 +12,28 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500&family=Schibsted+Grotesk:wght@400..900&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
-  <!-- Camada sutil de grão de papel editorial -->
+  <!-- SVG Shared Defs: Hexagon badge (Aero Drift) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="hexS" viewBox="0 0 100 112">
+        <path
+          d="M50 5 L93 30 L93 82 L50 107 L7 82 L7 30 Z"
+          fill="#ffffff"
+          stroke="var(--hexS)"
+          stroke-width="8"
+          stroke-linejoin="round"
+        />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Textura sutil de papel editorial (Leon Vasari) -->
   <div class="paper-grain" aria-hidden="true"></div>
   <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
 
@@ -29,8 +44,8 @@
           src="assets/img/logo-a4-azul.jpg"
           alt="Logo da A4 – Associação de Amigos dos Autistas de Areia"
           class="brand-logo"
-          width="44"
-          height="44"
+          width="42"
+          height="42"
         />
         <div class="brand-text">
           <strong>A4 Areia</strong>
@@ -56,6 +71,7 @@
           <ul>
             <li><a href="#quem-somos" data-section="quem-somos">Quem Somos</a></li>
             <li><a href="#entendendo-tea" data-section="entendendo-tea">Entender o autismo</a></li>
+            <li><a href="#estante-simbolos" data-section="estante-simbolos">Acervo TEA</a></li>
             <li><a href="#atuacao" data-section="atuacao">Atuação</a></li>
             <li><a href="#apoiar" data-section="apoiar">Como Apoiar</a></li>
             <li><a href="#transparencia" data-section="transparencia">Localização</a></li>
@@ -74,32 +90,35 @@
   </header>
 
   <main id="conteudo-principal">
-    <!-- Hero Institucional Azul Royal com Logo Grande + Coreografia WAAPI & rAF -->
-    <section id="inicio" class="hero pre-intro">
+    <!-- ==================================================================
+         HERO INTERATIVO FULL-SCREEN (AERO DRIFT + NOCTURNE MOTION ENGINE)
+         ================================================================== -->
+    <section id="inicio" class="hero pre">
       <div class="hero-puzzle-bg" aria-hidden="true"></div>
-      <div class="hero-spotlight" aria-hidden="true"></div>
 
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="hero-eyebrow hero-stagger">
-            <span class="catalog-tag">Instituição Filantrópica</span>
-            <span>Areia/PB · Desde 2019</span>
-          </p>
+      <!-- Palavra Gigante Atrás do Visual Central (per-letter WAAPI masks) -->
+      <div class="hero-giant-wrap px" data-d="14" aria-hidden="true">
+        <div class="hero-giant" id="hero-giant"></div>
+      </div>
 
-          <h1 class="hero-title">
-            <span class="mask-line"><span class="mask-inner">Acolhimento, informação</span></span>
-            <span class="mask-line"><span class="mask-inner">e inclusão para pessoas</span></span>
-            <span class="mask-line"><span class="mask-inner">autistas em Areia.</span></span>
-          </h1>
+      <div class="hero-shell">
+        <!-- Coluna Esquerda -->
+        <div class="hero-left px" data-d="6">
+          <div class="hero-rank-row hero-fade">
+            <span class="rank-pill">A4 · FILANTROPIA</span>
+            <span class="hero-loc-tag">Areia/PB · Desde 2019</span>
+          </div>
 
-          <p class="hero-lead hero-stagger">
+          <h1 class="hero-fade">Acolhimento, informação e inclusão para pessoas autistas em Areia.</h1>
+
+          <p class="hero-lead hero-fade">
             Administrada por pais e familiares de pessoas com TEA, a A4 atua pelo apoio às famílias,
             formação comunitária e políticas públicas no município.
           </p>
 
-          <p class="hero-script hero-stagger">"Eu Apoio essa ideia!"</p>
+          <p class="hero-script hero-fade">"Eu Apoio essa ideia!"</p>
 
-          <div class="hero-actions hero-stagger">
+          <div class="hero-actions hero-fade">
             <a
               href="https://www.instagram.com/a4.areia.pb/"
               target="_blank"
@@ -110,8 +129,100 @@
             </a>
             <a href="#apoiar" class="btn btn-outline-light">Quero apoiar</a>
           </div>
+        </div>
 
-          <dl class="hero-meta hero-stagger">
+        <!-- Palco Central 3D: Selo Grande A4 + 3 Pilares Reais com Ghost Streak -->
+        <div class="hero-center-col">
+          <div class="hero-center-stage" id="hero-center-stage">
+            <div class="hero-visual-layer is-active" data-slide="0">
+              <img
+                src="assets/img/logo-a4-azul.jpg"
+                alt="Selo oficial da A4 – Associação de Amigos dos Autistas de Areia: Eu Apoio essa ideia!"
+                width="540"
+                height="540"
+              />
+            </div>
+            <div class="hero-visual-layer" data-slide="1">
+              <img
+                src="assets/img/foto-acolhimento-real.jpg"
+                alt="Pais e criança montando peças coloridas de quebra-cabeça de madeira juntos"
+                width="760"
+                height="560"
+              />
+            </div>
+            <div class="hero-visual-layer" data-slide="2">
+              <img
+                src="assets/img/foto-inclusao-real.jpg"
+                alt="Criança autista usando abafador de ruído azul desenhando feliz"
+                width="760"
+                height="560"
+              />
+            </div>
+            <div class="hero-visual-layer" data-slide="3">
+              <img
+                src="assets/img/foto-palestra-real.jpg"
+                alt="Palestra comunitária com educadora e familiares em Areia/PB"
+                width="760"
+                height="520"
+              />
+            </div>
+          </div>
+          <div class="hero-shadow" id="hero-shadow" aria-hidden="true"></div>
+        </div>
+
+        <!-- Painel Direito: Hexágonos Institucionais (Aero Drift) -->
+        <aside class="hero-right px" data-d="8" aria-label="Destaques da A4">
+          <p class="hero-kicker-big hero-fade">A4 · TEA</p>
+          <div class="hex-panel-list">
+            <div class="hex-row hero-fade">
+              <div class="hex-badge hex-badge-lg">
+                <svg class="hx" aria-hidden="true"><use href="#hexS" /></svg>
+                <span class="hex-badge-content"><span id="hex-model-num">01</span></span>
+              </div>
+              <div class="hex-meta">
+                <span class="hex-mask"><span class="hex-title hex-title-lg" id="hex-model-name">Acolhimento</span></span>
+                <span class="hex-mask"><span class="hex-sub" id="hex-model-sub">REDE DE FAMÍLIAS · TEA</span></span>
+              </div>
+            </div>
+
+            <div class="hex-row hex-row-indented hero-fade">
+              <div class="hex-badge">
+                <svg class="hx" aria-hidden="true"><use href="#hexS" /></svg>
+                <span class="hex-badge-content">19</span>
+              </div>
+              <div class="hex-meta">
+                <span class="hex-title">Desde 2019</span>
+                <span class="hex-sub">FUNDAÇÃO</span>
+              </div>
+            </div>
+
+            <div class="hex-row hex-row-indented hero-fade">
+              <div class="hex-badge">
+                <svg class="hx" aria-hidden="true"><use href="#hexS" /></svg>
+                <span class="hex-badge-content">PB</span>
+              </div>
+              <div class="hex-meta">
+                <span class="hex-title">Areia / PB</span>
+                <span class="hex-sub">MUNICÍPIO</span>
+              </div>
+            </div>
+
+            <div class="hex-row hex-row-indented hero-fade">
+              <div class="hex-badge">
+                <svg class="hx" aria-hidden="true"><use href="#hexS" /></svg>
+                <span class="hex-badge-content">A4</span>
+              </div>
+              <div class="hex-meta">
+                <span class="hex-title">Gestão Familiar</span>
+                <span class="hex-sub">SEM FINS LUCRATIVOS</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Barra Inferior do Hero: Dados + Seletor em Trilho com Pílula Deslizante -->
+        <div class="hero-selector-bar px" data-d="5">
+          <dl class="hero-meta-compact hero-fade">
             <div>
               <dt>Fundação</dt>
               <dd>2019</dd>
@@ -121,23 +232,31 @@
               <dd><span class="nowrap">46.571.916/0001-00</span></dd>
             </div>
             <div>
-              <dt>Cidade</dt>
-              <dd>Areia/PB</dd>
+              <dt>Chave PIX</dt>
+              <dd>CNPJ Oficial</dd>
             </div>
           </dl>
-        </div>
 
-        <div class="hero-visual">
-          <div class="hero-stage-3d" id="hero-logo-stage">
-            <div class="logo-card" id="hero-logo-float">
-              <img
-                src="assets/img/logo-a4-azul.jpg"
-                alt="Selo oficial da A4 – Associação de Amigos dos Autistas de Areia com a frase Eu Apoio essa ideia!"
-                width="540"
-                height="540"
-              />
+          <div class="sel-controls" aria-label="Alternar tema visual da A4">
+            <button type="button" class="sel-arrow" id="hero-prev" aria-label="Tema anterior">←</button>
+            <div class="sel-track">
+              <div class="sel-pill" id="sel-pill" aria-hidden="true">
+                <span class="sel-pill-glyph"></span>
+              </div>
+              <button type="button" class="sel-thumb is-active" aria-pressed="true" aria-label="Tema 01: Acolhimento">
+                <span class="disc"><img src="assets/img/logo-a4-azul.jpg" alt="" /></span>
+              </button>
+              <button type="button" class="sel-thumb" aria-pressed="false" aria-label="Tema 02: União Familiar">
+                <span class="disc"><img src="assets/img/foto-acolhimento-real.jpg" alt="" /></span>
+              </button>
+              <button type="button" class="sel-thumb" aria-pressed="false" aria-label="Tema 03: Inclusão no TEA">
+                <span class="disc"><img src="assets/img/foto-inclusao-real.jpg" alt="" /></span>
+              </button>
+              <button type="button" class="sel-thumb" aria-pressed="false" aria-label="Tema 04: Políticas Públicas">
+                <span class="disc"><img src="assets/img/foto-palestra-real.jpg" alt="" /></span>
+              </button>
             </div>
-            <div class="hero-floor-shadow" id="hero-logo-shadow" aria-hidden="true"></div>
+            <button type="button" class="sel-arrow" id="hero-next" aria-label="Próximo tema">→</button>
           </div>
         </div>
       </div>
@@ -151,7 +270,7 @@
       <span class="c-red"></span>
     </div>
 
-    <!-- Quem Somos (Editorial limpo com foto real, sem pílulas genéricas) -->
+    <!-- Quem Somos -->
     <section id="quem-somos" class="section section-editorial">
       <div class="container split-photo-layout">
         <figure class="real-photo-frame" data-reveal="clip-reveal">
@@ -189,16 +308,16 @@
       </div>
     </section>
 
-    <!-- Sobre o Autismo (TEA): Re-tematização @property + Peças 3D + Masked Swap -->
-    <section id="entendendo-tea" class="section section-tea" data-theme="comunicacao">
+    <!-- Sobre o Autismo (TEA) — 4 Peças 3D + Re-tematização @property -->
+    <section id="entendendo-tea" class="section section-tea">
       <div class="container">
         <div class="tea-header-row" data-reveal="up">
           <div class="section-intro">
             <p class="eyebrow">02 · Entender o Autismo (TEA)</p>
             <h2>Cada pessoa no espectro é única</h2>
             <p>
-              Selecione uma das 4 dimensões abaixo (ou use as setas) para explorar como o autismo se manifesta
-              e como acolher no dia a dia.
+              Toque nas 4 peças do quebra-cabeça (ou use as setas) para ver como o TEA se manifesta e como
+              acolher na prática.
             </p>
           </div>
           <div class="tea-stepper" aria-label="Navegar entre dimensões do TEA">
@@ -209,75 +328,38 @@
         </div>
 
         <div class="tea-puzzle-stage" data-reveal="puzzle-pop">
-          <!-- Coluna Esquerda: 4 Peças 3D + Painel com Masked Swap -->
           <div class="puzzle-board">
             <div class="puzzle-grid" role="tablist" aria-label="Dimensões do espectro autista">
-              <button
-                type="button"
-                class="puzzle-tile pt-navy is-active"
-                role="tab"
-                aria-selected="true"
-                data-dim="comunicacao"
-                data-index="0"
-              >
+              <button type="button" class="puzzle-tile pt-navy is-active" role="tab" aria-selected="true" data-dim="comunicacao" data-index="0">
                 <div class="tile-top">
-                  <svg viewBox="0 0 64 64" class="tile-puzzle-svg" aria-hidden="true">
-                    <path d="M22 10h8a5 5 0 1 1 10 0h8v12a5 5 0 1 1 0 10v12H38a5 5 0 1 0-10 0H18V32a5 5 0 1 0 0-10V10h4z" fill="currentColor"/>
-                  </svg>
+                  <svg viewBox="0 0 64 64" class="tile-puzzle-svg" aria-hidden="true"><path d="M22 10h8a5 5 0 1 1 10 0h8v12a5 5 0 1 1 0 10v12H38a5 5 0 1 0-10 0H18V32a5 5 0 1 0 0-10V10h4z" fill="currentColor"/></svg>
                   <span class="tile-num">01</span>
                 </div>
                 <strong>Comunicação</strong>
                 <span>Diferentes formas de se expressar: fala, gestos, escrita ou pranchas visuais.</span>
               </button>
 
-              <button
-                type="button"
-                class="puzzle-tile pt-sky"
-                role="tab"
-                aria-selected="false"
-                data-dim="sensorial"
-                data-index="1"
-              >
+              <button type="button" class="puzzle-tile pt-sky" role="tab" aria-selected="false" data-dim="sensorial" data-index="1">
                 <div class="tile-top">
-                  <svg viewBox="0 0 64 64" class="tile-puzzle-svg" aria-hidden="true">
-                    <path d="M22 10h8a5 5 0 1 1 10 0h8v12a5 5 0 1 1 0 10v12H38a5 5 0 1 0-10 0H18V32a5 5 0 1 0 0-10V10h4z" fill="currentColor"/>
-                  </svg>
+                  <svg viewBox="0 0 64 64" class="tile-puzzle-svg" aria-hidden="true"><path d="M22 10h8a5 5 0 1 1 10 0h8v12a5 5 0 1 1 0 10v12H38a5 5 0 1 0-10 0H18V32a5 5 0 1 0 0-10V10h4z" fill="currentColor"/></svg>
                   <span class="tile-num">02</span>
                 </div>
                 <strong>Sensorial</strong>
                 <span>Percepção mais intensa ou reduzida de sons, luzes, cheiros e texturas.</span>
               </button>
 
-              <button
-                type="button"
-                class="puzzle-tile pt-yellow"
-                role="tab"
-                aria-selected="false"
-                data-dim="interesses"
-                data-index="2"
-              >
+              <button type="button" class="puzzle-tile pt-yellow" role="tab" aria-selected="false" data-dim="interesses" data-index="2">
                 <div class="tile-top">
-                  <svg viewBox="0 0 64 64" class="tile-puzzle-svg" aria-hidden="true">
-                    <path d="M22 10h8a5 5 0 1 1 10 0h8v12a5 5 0 1 1 0 10v12H38a5 5 0 1 0-10 0H18V32a5 5 0 1 0 0-10V10h4z" fill="currentColor"/>
-                  </svg>
+                  <svg viewBox="0 0 64 64" class="tile-puzzle-svg" aria-hidden="true"><path d="M22 10h8a5 5 0 1 1 10 0h8v12a5 5 0 1 1 0 10v12H38a5 5 0 1 0-10 0H18V32a5 5 0 1 0 0-10V10h4z" fill="currentColor"/></svg>
                   <span class="tile-num">03</span>
                 </div>
                 <strong>Interesses</strong>
                 <span>Hiperfoco, curiosidade profunda e talentos que impulsionam o aprendizado.</span>
               </button>
 
-              <button
-                type="button"
-                class="puzzle-tile pt-red"
-                role="tab"
-                aria-selected="false"
-                data-dim="rotina"
-                data-index="3"
-              >
+              <button type="button" class="puzzle-tile pt-red" role="tab" aria-selected="false" data-dim="rotina" data-index="3">
                 <div class="tile-top">
-                  <svg viewBox="0 0 64 64" class="tile-puzzle-svg" aria-hidden="true">
-                    <path d="M22 10h8a5 5 0 1 1 10 0h8v12a5 5 0 1 1 0 10v12H38a5 5 0 1 0-10 0H18V32a5 5 0 1 0 0-10V10h4z" fill="currentColor"/>
-                  </svg>
+                  <svg viewBox="0 0 64 64" class="tile-puzzle-svg" aria-hidden="true"><path d="M22 10h8a5 5 0 1 1 10 0h8v12a5 5 0 1 1 0 10v12H38a5 5 0 1 0-10 0H18V32a5 5 0 1 0 0-10V10h4z" fill="currentColor"/></svg>
                   <span class="tile-num">04</span>
                 </div>
                 <strong>Rotina</strong>
@@ -285,7 +367,6 @@
               </button>
             </div>
 
-            <!-- Painel de leitura com título em máscara deslizante -->
             <div class="puzzle-readout" aria-live="polite">
               <div class="readout-title-mask" id="readout-title-mask">
                 <h3 class="readout-title-current">Comunicação e Interação Social</h3>
@@ -383,7 +464,6 @@
             </div>
           </div>
 
-          <!-- Coluna Direita: Foto Real + Níveis de Suporte -->
           <div class="tea-side-column">
             <figure class="tea-real-photo">
               <img
@@ -404,99 +484,15 @@
               </div>
               <p class="levels-sub">O espectro varia conforme a necessidade de apoio no dia a dia:</p>
               <ul class="levels-list">
-                <li>
-                  <span class="level-tag lv-1">Nível 1</span>
-                  <span>Requer apoio leve em organização e interações sociais.</span>
-                </li>
-                <li>
-                  <span class="level-tag lv-2">Nível 2</span>
-                  <span>Requer apoio substancial na comunicação e na rotina.</span>
-                </li>
-                <li>
-                  <span class="level-tag lv-3">Nível 3</span>
-                  <span>Requer apoio contínuo e intensivo nas atividades diárias.</span>
-                </li>
+                <li><span class="level-tag lv-1">Nível 1</span><span>Requer apoio leve em organização e interações sociais.</span></li>
+                <li><span class="level-tag lv-2">Nível 2</span><span>Requer apoio substancial na comunicação e na rotina.</span></li>
+                <li><span class="level-tag lv-3">Nível 3</span><span>Requer apoio contínuo e intensivo nas atividades diárias.</span></li>
               </ul>
             </div>
           </div>
         </div>
 
-        <!-- Fichas Interativas dos Símbolos do Autismo (abrem folha editorial via clip-path) -->
-        <div class="symbols-strip" data-reveal="up">
-          <div class="symbols-head">
-            <div>
-              <h3>Símbolos da causa do autismo</h3>
-              <p>Clique em qualquer símbolo para abrir a ficha completa com sua origem e significado.</p>
-            </div>
-          </div>
-
-          <div class="symbols-row">
-            <button type="button" class="symbol-card sym-navy" data-symbol="quebra-cabeca">
-              <span class="symbol-index">01</span>
-              <svg viewBox="0 0 64 64" class="sym-svg" aria-hidden="true">
-                <path
-                  d="M22 10h8a5 5 0 1 1 10 0h8v12a5 5 0 1 1 0 10v12H38a5 5 0 1 0-10 0H18V32a5 5 0 1 0 0-10V10h4z"
-                  fill="#062B8C"
-                />
-                <circle cx="24" cy="24" r="4" fill="#38BDF8" />
-                <circle cx="40" cy="24" r="4" fill="#FACC15" />
-                <circle cx="32" cy="38" r="4" fill="#EF4444" />
-              </svg>
-              <h4>Quebra-Cabeça</h4>
-              <p>Símbolo presente na identidade da A4.</p>
-              <span class="symbol-open-cue">Abrir ficha →</span>
-            </button>
-
-            <button type="button" class="symbol-card sym-sky" data-symbol="infinito">
-              <span class="symbol-index">02</span>
-              <svg viewBox="0 0 64 64" class="sym-svg" fill="none" stroke-width="5.5" stroke-linecap="round" aria-hidden="true">
-                <defs>
-                  <linearGradient id="infGrad" x1="6" y1="32" x2="58" y2="32" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#062B8C" />
-                    <stop offset="35%" stop-color="#38BDF8" />
-                    <stop offset="70%" stop-color="#FACC15" />
-                    <stop offset="100%" stop-color="#EF4444" />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M20 42c-6.5 0-11-4.5-11-10s4.5-10 11-10c7.5 0 12 10 12 10s4.5 10 12 10c6.5 0 11-4.5 11-10s-4.5-10-11-10c-7.5 0-12 10-12 10s-4.5 10-12 10z"
-                  stroke="url(#infGrad)"
-                />
-              </svg>
-              <h4>Infinito Colorido</h4>
-              <p>Representa a neurodiversidade e o espectro.</p>
-              <span class="symbol-open-cue">Abrir ficha →</span>
-            </button>
-
-            <button type="button" class="symbol-card sym-blue" data-symbol="abril-azul">
-              <span class="symbol-index">03</span>
-              <svg viewBox="0 0 64 64" class="sym-svg" aria-hidden="true">
-                <circle cx="32" cy="32" r="24" fill="#DBEAFE" />
-                <path
-                  d="M32 48s-13-7.6-16.5-14.8C12.2 26.6 15.8 19 22.8 19c3.8 0 7 2 9.2 4.9C34.2 21 37.4 19 41.2 19 48.2 19 51.8 26.6 48.5 33.2 45 40.4 32 48 32 48z"
-                  fill="#0284C7"
-                />
-              </svg>
-              <h4>Abril Azul</h4>
-              <p>Campanha mundial de conscientização.</p>
-              <span class="symbol-open-cue">Abrir ficha →</span>
-            </button>
-
-            <button type="button" class="symbol-card sym-yellow" data-symbol="girassol">
-              <span class="symbol-index">04</span>
-              <svg viewBox="0 0 64 64" class="sym-svg" aria-hidden="true">
-                <circle cx="32" cy="32" r="24" fill="#FEF08A" />
-                <circle cx="32" cy="32" r="15" fill="#FACC15" />
-                <circle cx="32" cy="32" r="8" fill="#78350F" />
-              </svg>
-              <h4>Cordão de Girassol</h4>
-              <p>Deficiências ocultas e atendimento prioritário.</p>
-              <span class="symbol-open-cue">Abrir ficha →</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Mitos & Direitos -->
+        <!-- Mitos (Sanfona Exclusiva) & Direitos -->
         <div class="tea-bottom-grid" data-reveal="zoom-soft">
           <div class="myth-fact-box">
             <h3>Mitos, Fatos e Dúvidas (FAQ)</h3>
@@ -574,11 +570,55 @@
       </div>
     </section>
 
-    <!-- Atuação (Editorial limpo, sem chips genéricos nem bordas grossas) -->
+    <!-- ==================================================================
+         ESTANTE 3D INTERATIVA DO ACERVO TEA & A4 (LEON VASARI 3D SHELF)
+         ================================================================== -->
+    <section id="estante-simbolos" class="shelf-section" aria-label="Acervo 3D de símbolos, leis e marcos da A4">
+      <div class="container">
+        <div class="shelf-header" data-reveal="up">
+          <div class="section-intro">
+            <p class="eyebrow">03 · Acervo Interativo em 3D</p>
+            <h2>Símbolos, leis e marcos do autismo</h2>
+            <p>Clique em qualquer lombada, arraste a estante ou toque na capa aberta para ler a ficha completa.</p>
+          </div>
+          <nav class="shelf-cat-tabs" aria-label="Categorias do acervo">
+            <span class="shelf-tab-ind" id="shelf-tab-ind" aria-hidden="true"></span>
+            <button type="button" class="shelf-tab-btn is-active" data-cat="simbolos">Símbolos</button>
+            <button type="button" class="shelf-tab-btn" data-cat="direitos">Direitos</button>
+            <button type="button" class="shelf-tab-btn" data-cat="a4">A4 Areia</button>
+          </nav>
+        </div>
+      </div>
+
+      <div class="shelf-viewport" id="shelf-viewport">
+        <div class="shelf-stage" id="shelf-stage"></div>
+        <button type="button" class="shelf-open-ring" id="shelf-open-ring" aria-label="Abrir ficha completa do volume selecionado">
+          ABRIR
+        </button>
+      </div>
+
+      <div class="container">
+        <div class="shelf-caption-bar">
+          <button type="button" class="shelf-arrow" id="shelf-prev" aria-label="Volume anterior">←</button>
+          <div class="shelf-caption" aria-live="polite">
+            <div class="cap-mask" id="shelf-cap-title">
+              <span class="cap-title">Quebra-Cabeça A4</span>
+            </div>
+            <div class="cap-mask cap-mask-sub" id="shelf-cap-sub">
+              <span class="cap-sub">SÍMBOLO OFICIAL · IDENTIDADE</span>
+            </div>
+          </div>
+          <button type="button" class="shelf-arrow" id="shelf-next" aria-label="Próximo volume">→</button>
+        </div>
+        <p class="shelf-hint">Arraste horizontalmente ou clique na capa em destaque para expandir a ficha editorial.</p>
+      </div>
+    </section>
+
+    <!-- Atuação -->
     <section id="atuacao" class="section section-editorial">
       <div class="container">
         <div class="section-intro" data-reveal="up">
-          <p class="eyebrow">03 · O Que Fazemos em Areia/PB</p>
+          <p class="eyebrow">04 · O Que Fazemos em Areia/PB</p>
           <h2>Palestras, acolhimento e políticas públicas</h2>
         </div>
 
@@ -612,33 +652,21 @@
             </p>
             <ul class="records-list">
               <li>
-                <a
-                  href="https://www.camaraareia.pb.gov.br/plenaria/view/1820/audiencia-publica-associacao-de-amigos-dos-autistas-de-areia"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a href="https://www.camaraareia.pb.gov.br/plenaria/view/1820/audiencia-publica-associacao-de-amigos-dos-autistas-de-areia" target="_blank" rel="noopener noreferrer">
                   <span>Audiência Pública na Câmara de Areia</span>
-                  <span class="arrow-cue" aria-hidden="true">→</span>
+                  <span aria-hidden="true">→</span>
                 </a>
               </li>
               <li>
-                <a
-                  href="https://www.instagram.com/p/DXNjQX3Ee59/?hl=tl"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a href="https://www.instagram.com/p/DXNjQX3Ee59/?hl=tl" target="_blank" rel="noopener noreferrer">
                   <span>Registro da A4 na Câmara Municipal</span>
-                  <span class="arrow-cue" aria-hidden="true">→</span>
+                  <span aria-hidden="true">→</span>
                 </a>
               </li>
               <li>
-                <a
-                  href="https://www.facebook.com/PMApgoficial/posts/i-encontro-com-m%C3%A3es-de-autistas-%C3%A9-uma-iniciativa-das-secretarias-de-educa%C3%A7%C3%A3o-sa%C3%BA/1078867497606603/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a href="https://www.facebook.com/PMApgoficial/posts/i-encontro-com-m%C3%A3es-de-autistas-%C3%A9-uma-iniciativa-das-secretarias-de-educa%C3%A7%C3%A3o-sa%C3%BA/1078867497606603/" target="_blank" rel="noopener noreferrer">
                   <span>I Encontro com Mães de Autistas</span>
-                  <span class="arrow-cue" aria-hidden="true">→</span>
+                  <span aria-hidden="true">→</span>
                 </a>
               </li>
             </ul>
@@ -675,17 +703,23 @@
       </div>
     </section>
 
-    <!-- Como Apoiar (PIX CNPJ + Squish WAAPI) -->
+    <!-- Como Apoiar (PIX CNPJ + Voo Bézier para o Selo) -->
     <section id="apoiar" class="section section-navy">
       <div class="container">
-        <div class="support-header" data-reveal="up">
-          <p class="eyebrow eyebrow-light">04 · Como Apoiar</p>
-          <h2>Eu Apoio essa ideia!</h2>
-          <p>Contribua com a associação via PIX ou participe como voluntário e parceiro em Areia/PB.</p>
+        <div class="support-header-row" data-reveal="up">
+          <div class="support-header">
+            <p class="eyebrow eyebrow-light">05 · Como Apoiar</p>
+            <h2>Eu Apoio essa ideia!</h2>
+            <p>Contribua com a associação via PIX ou participe como voluntário e parceiro em Areia/PB.</p>
+          </div>
+          <div class="pix-status-pill" id="pix-status-pill" aria-live="polite">
+            <span>PIX Oficial A4</span>
+            <span class="pix-status-badge" id="pix-status-badge">✓</span>
+          </div>
         </div>
 
         <div class="support-grid">
-          <div class="support-card" data-reveal="tilt-left" data-delay="1">
+          <div class="support-card" data-reveal="tilt-left">
             <h3>Doação via PIX</h3>
             <dl class="pix-details">
               <div>
@@ -714,7 +748,7 @@
             <p class="copy-feedback" role="status" aria-live="polite"></p>
           </div>
 
-          <div class="support-card" data-reveal="tilt-right" data-delay="2">
+          <div class="support-card" data-reveal="tilt-right">
             <h3>Voluntariado e Parcerias</h3>
             <ul class="support-list">
               <li><strong>Profissionais:</strong> psicólogos, pedagogos, fonoaudiólogos e terapeutas em palestras.</li>
@@ -738,7 +772,7 @@
     <section id="transparencia" class="section section-editorial">
       <div class="container">
         <div class="section-intro" data-reveal="up">
-          <p class="eyebrow">05 · Transparência e Localização</p>
+          <p class="eyebrow">06 · Transparência e Localização</p>
           <h2>Dados cadastrais e onde estamos</h2>
         </div>
 
@@ -831,16 +865,15 @@
       <div class="footer-links">
         <a href="#quem-somos">Quem Somos</a>
         <a href="#entendendo-tea">Entender o autismo</a>
+        <a href="#estante-simbolos">Acervo TEA</a>
         <a href="#atuacao">Atuação</a>
         <a href="#apoiar">Como Apoiar</a>
-        <a href="https://www.instagram.com/a4.areia.pb/" target="_blank" rel="noopener noreferrer">
-          Instagram
-        </a>
+        <a href="https://www.instagram.com/a4.areia.pb/" target="_blank" rel="noopener noreferrer">Instagram</a>
       </div>
     </div>
   </footer>
 
-  <!-- Folha Editorial de Detalhe dos Símbolos (abre via clip-path WAAPI estilo Leon Vasari) -->
+  <!-- Folha Editorial de Detalhe + Máscara de Manchas de Tinta SVG (Leon Vasari) -->
   <div
     id="symbol-sheet"
     class="symbol-sheet"
@@ -852,8 +885,8 @@
   >
     <div class="symbol-sheet-inner">
       <div class="sheet-topbar">
-        <button type="button" class="sheet-close" id="sheet-close">Fechar ×</button>
-        <span class="catalog-tag-dark" id="sheet-tag">Símbolo do Autismo</span>
+        <button type="button" class="sheet-close" id="sheet-close">Fechar / ESC ×</button>
+        <span class="catalog-tag-dark" id="sheet-tag">Acervo A4</span>
       </div>
       <div class="sheet-grid">
         <div class="sheet-copy">
@@ -863,7 +896,34 @@
           <div class="sheet-mask"><p class="sheet-body" id="sheet-body"></p></div>
           <div class="sheet-mask"><p class="sheet-note" id="sheet-note"></p></div>
         </div>
-        <div class="sheet-artwork" id="sheet-artwork" aria-hidden="true"></div>
+
+        <svg viewBox="0 0 360 480" class="sheet-poster-svg" aria-hidden="true">
+          <defs>
+            <filter id="inkFilter" x="-30%" y="-30%" width="160%" height="160%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="3" seed="7" result="noise" />
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="90" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+            <mask id="inkMask" maskUnits="userSpaceOnUse" x="-120" y="-120" width="600" height="720">
+              <g filter="url(#inkFilter)" fill="#ffffff">
+                <circle class="ink-blob" cx="110" cy="160" r="0" />
+                <circle class="ink-blob" cx="250" cy="310" r="0" />
+                <circle class="ink-blob" cx="180" cy="70" r="0" />
+                <circle class="ink-blob" cx="70" cy="390" r="0" />
+                <circle class="ink-blob" cx="290" cy="130" r="0" />
+                <circle class="ink-blob" cx="190" cy="440" r="0" />
+                <circle class="ink-blob" cx="175" cy="240" r="0" />
+              </g>
+            </mask>
+          </defs>
+          <g mask="url(#inkMask)">
+            <rect id="sheet-poster-bg" width="360" height="480" rx="16" fill="#062b8c" />
+            <rect x="18" y="18" width="324" height="444" rx="10" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2" />
+            <text x="180" y="56" text-anchor="middle" fill="#facc15" font-size="13" font-weight="800" letter-spacing="3">A4 · AREIA / PB</text>
+            <g id="sheet-poster-art" transform="translate(84, 128) scale(3)"></g>
+            <text id="sheet-poster-label" x="180" y="405" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800" letter-spacing="1.5">QUEBRA-CABEÇA</text>
+            <text x="180" y="434" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="11" font-weight="600" letter-spacing="2">ACERVO EDUCATIVO TEA</text>
+          </g>
+        </svg>
       </div>
     </div>
   </div>
@@ -889,6 +949,6 @@
     </div>
   </aside>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>
