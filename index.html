@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
@@ -244,39 +244,92 @@
               </button>
             </div>
 
-            <!-- Explicação curta da peça selecionada -->
+            <!-- Explicação aprofundada + dicas práticas da peça selecionada -->
             <div class="puzzle-readout">
               <div class="dim-panel is-active" id="dim-comunicacao" role="tabpanel">
-                <h4>Comunicação e Interação</h4>
-                <p>Cada pessoa se comunica no seu ritmo — pela fala, gestos ou comunicação alternativa.</p>
+                <h4>Comunicação e Interação Social</h4>
+                <p>Cada pessoa autista se comunica no seu ritmo — pela fala, gestos, escrita ou comunicação alternativa (pranchas e aplicativos).</p>
+                <div class="dim-tips">
+                  <span class="dim-tips-label">Como acolher na prática:</span>
+                  <ul>
+                    <li>Fale de forma clara e direta, evitando ironias</li>
+                    <li>Respeite o tempo de resposta sem pressionar</li>
+                    <li>Não force contato visual</li>
+                  </ul>
+                </div>
               </div>
               <div class="dim-panel" id="dim-sensorial" role="tabpanel" hidden>
                 <h4>Sensibilidade Sensorial</h4>
-                <p>Barulhos e luzes podem sobrecarregar. Ambientes calmos e abafadores trazem conforto.</p>
+                <p>Sons altos, luzes fortes, cheiros ou texturas podem ser sentidos com muita intensidade (ou pouca intensidade).</p>
+                <div class="dim-tips">
+                  <span class="dim-tips-label">Como acolher na prática:</span>
+                  <ul>
+                    <li>Ofereça pausas em locais mais silenciosos</li>
+                    <li>Respeite o uso de abafadores de ruído</li>
+                    <li>Reduza estímulos durante sobrecargas</li>
+                  </ul>
+                </div>
               </div>
               <div class="dim-panel" id="dim-interesses" role="tabpanel" hidden>
-                <h4>Interesses e Hiperfoco</h4>
-                <p>Paixões profundas por temas específicos são grandes pontes para aprender e incluir.</p>
+                <h4>Interesses Específicos e Hiperfoco</h4>
+                <p>Interesses profundos em temas específicos (música, mapas, números, animais) são formas genuínas de conexão e alegria.</p>
+                <div class="dim-tips">
+                  <span class="dim-tips-label">Como acolher na prática:</span>
+                  <ul>
+                    <li>Use os interesses como ponte para aprender</li>
+                    <li>Ouça com atenção quando a pessoa compartilha o tema</li>
+                    <li>Valorize talentos e habilidades individuais</li>
+                  </ul>
+                </div>
               </div>
               <div class="dim-panel" id="dim-rotina" role="tabpanel" hidden>
                 <h4>Rotina e Previsibilidade</h4>
-                <p>Avisos prévios e apoios visuais reduzem a ansiedade diante de mudanças.</p>
+                <p>Saber o que vai acontecer ao longo do dia traz segurança emocional e ajuda a reduzir a ansiedade.</p>
+                <div class="dim-tips">
+                  <span class="dim-tips-label">Como acolher na prática:</span>
+                  <ul>
+                    <li>Avise com antecedência sobre mudanças de plano</li>
+                    <li>Use quadros ou calendários visuais de rotina</li>
+                    <li>Combine combinados claros antes de sair de casa</li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Foto Real de Inclusão -->
-          <figure class="tea-real-photo">
-            <img
-              src="assets/img/foto-inclusao-real.jpg"
-              alt="Criança com abafador de ruído azul desenhando feliz com a mãe ao fundo"
-              width="760"
-              height="560"
-            />
-            <figcaption>
-              <strong>Apoio multidisciplinar:</strong> Psicologia, Fonoaudiologia, Terapia Ocupacional e Pedagogia.
-            </figcaption>
-          </figure>
+          <!-- Coluna Direita: Foto Real + Níveis de Suporte -->
+          <div class="tea-side-column">
+            <figure class="tea-real-photo">
+              <img
+                src="assets/img/foto-inclusao-real.jpg"
+                alt="Criança com abafador de ruído azul desenhando feliz com a mãe ao fundo"
+                width="760"
+                height="560"
+              />
+              <figcaption>
+                <strong>Apoio multidisciplinar:</strong> Psicologia, Fonoaudiologia, Terapia Ocupacional e Pedagogia.
+              </figcaption>
+            </figure>
+
+            <div class="support-levels-card">
+              <h4>Níveis de Suporte no TEA</h4>
+              <p class="levels-sub">O espectro varia conforme a necessidade de apoio no dia a dia:</p>
+              <ul class="levels-list">
+                <li>
+                  <span class="level-tag lv-1">Nível 1</span>
+                  <span>Requer apoio leve em organização e interações sociais.</span>
+                </li>
+                <li>
+                  <span class="level-tag lv-2">Nível 2</span>
+                  <span>Requer apoio substancial na comunicação e na rotina.</span>
+                </li>
+                <li>
+                  <span class="level-tag lv-3">Nível 3</span>
+                  <span>Requer apoio contínuo e intensivo nas atividades diárias.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
 
         <!-- Símbolos do Autismo (visual limpo e colorido) -->
@@ -715,6 +768,6 @@
     </div>
   </aside>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
