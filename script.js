@@ -50,10 +50,22 @@ document.addEventListener('DOMContentLoaded', () => {
   // Painel interativo de Peças do Quebra-Cabeça (Dimensões do TEA)
   const puzzleTiles = document.querySelectorAll('.puzzle-tile');
   const dimPanels = document.querySelectorAll('.dim-panel');
+  const puzzleReadout = document.querySelector('.puzzle-readout');
+  const dimAccents = {
+    comunicacao: '#062b8c',
+    sensorial: '#0284c7',
+    interesses: '#eab308',
+    rotina: '#dc2626',
+  };
 
   puzzleTiles.forEach((tile) => {
     tile.addEventListener('click', () => {
-      const targetId = `dim-${tile.getAttribute('data-dim')}`;
+      const dim = tile.getAttribute('data-dim');
+      const targetId = `dim-${dim}`;
+
+      if (puzzleReadout && dim && dimAccents[dim]) {
+        puzzleReadout.style.setProperty('--readout-accent', dimAccents[dim]);
+      }
 
       puzzleTiles.forEach((t) => {
         const isCurrent = t === tile;
@@ -126,7 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const supportsHover = window.matchMedia('(hover: hover)').matches;
   if (supportsHover && !prefersReducedMotion) {
     const tiltTargets = document.querySelectorAll(
-      '.logo-card, .real-photo-frame, .symbol-item, .civic-card, .pilares-resumo-card, .support-card, .info-card'
+      '.logo-card, .real-photo-frame, .puzzle-tile, .tea-real-photo, .symbol-item, .civic-card, .pilares-resumo-card, .support-card, .info-card'
     );
 
     tiltTargets.forEach((card) => {
