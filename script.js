@@ -148,7 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const rect = card.getBoundingClientRect();
         const x = (event.clientX - rect.left) / rect.width - 0.5;
         const y = (event.clientY - rect.top) / rect.height - 0.5;
-        const maxTilt = 7;
+        const maxTilt = card.classList.contains('puzzle-tile') ? 12 : 7;
 
         card.style.setProperty('--rx', `${(-y * maxTilt).toFixed(2)}deg`);
         card.style.setProperty('--ry', `${(x * maxTilt).toFixed(2)}deg`);
